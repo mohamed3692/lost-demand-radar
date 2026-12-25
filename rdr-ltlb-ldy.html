@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>رادار الطلب الضائع — الناس بتطلب إيه ومش لاقياه؟</title>
+<meta name="description" content="منصة تحوّل الطلبات الضائعة في المحلات إلى إشارات طلب وفرص تجارية للمحلات والموردين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f6; --surface:#ffffff; --surface2:#f4f8fa; --ink:#0c2233; --muted:#55707f;
+  --line:#d8e4ea; --navy:#071c2c; --navy2:#0b2a40; --teal:#0e9f8a; --teal-d:#0a7d6c;
+  --amber:#f2a81d; --red:#e0524d; --chip:#e6f4f1; --shadow:0 8px 22px rgba(7,28,44,.07);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#081722; --surface:#0d2436; --surface2:#0a1e2e; --ink:#eaf4f8; --muted:#9db8c6;
+    --line:#1d3d52; --chip:#123528; --shadow:0 14px 34px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.brand{font-family:"Cairo",sans-serif;line-height:1.35}
+button,input,select,textarea{font:inherit}
+button,select,input:not([type=checkbox]){min-height:44px}
+a{color:var(--teal-d)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+section{padding:48px 0;scroll-margin-top:118px}
+.sec-head{max-width:760px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px;font-weight:900}
+.sec-head p{color:var(--muted);margin:0;font-size:17px}
+.tag{display:inline-block;background:var(--chip);color:var(--teal-d);font-weight:800;font-size:13px;
+  padding:3px 12px;border-radius:999px;margin-bottom:10px}
+@media (prefers-color-scheme:dark){.tag{color:#5fd8c2}}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1180px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;color:#fff;text-decoration:none}
+.brand .dot{width:34px;height:34px;border-radius:50%;flex:0 0 auto;position:relative;
+  background:radial-gradient(circle at center,#123a52 0 28%,transparent 29%),conic-gradient(from 0deg,rgba(20,220,180,.0),rgba(20,220,180,.85),rgba(20,220,180,0) 32%);
+  border:2px solid #1d5a74}
+.brand .dot::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--amber)}
+.topnav{display:flex;gap:4px;margin-inline-start:auto}
+.topnav a{color:#cfe3ee;text-decoration:none;font-weight:700;font-size:15px;padding:8px 12px;border-radius:10px}
+.topnav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.burger{margin-inline-start:auto;background:transparent;border:1px solid #2a546e;border-radius:10px;width:46px;height:44px;
+  display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+.burger span{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
+.drawer{display:none;background:var(--navy2);border-top:1px solid #1d435e;padding:10px 18px 16px}
+.drawer.open{display:block}
+.drawer a{display:block;color:#e6f2f8;text-decoration:none;font-weight:700;padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.07)}
+@media(max-width:860px){.topnav{display:none}.burger{display:flex}}
+
+/* ticker */
+.ticker{background:var(--amber);color:#3a2703;overflow:hidden;white-space:nowrap;font-weight:800;font-size:14.5px}
+.ticker-track{display:inline-block;padding:7px 0;animation:tick 34s linear infinite}
+.ticker-track span{margin:0 26px}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.sweep{animation:none!important}html{scroll-behavior:auto}}
+
+/* hero */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#11455f 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,#0d3548 100%);color:#fff;padding:52px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,5.4vw,50px);font-weight:900;margin:0 0 14px}
+.hero h1 em{font-style:normal;color:#2fe0bd}
+.hero p.lead{font-size:17.5px;color:#c6dde9;margin:0 0 26px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:800;
+  padding:9px 18px;border-radius:11px;font-size:15px;min-height:40px;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.98)}
+.btn-main{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(14,159,138,.28)}
+.btn-main:hover{background:var(--teal-d)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid #3a6a84}
+.btn-amber{background:var(--amber);color:#3a2703}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-note{margin-top:16px;color:#8fb4c6;font-size:14px}
+.radar-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px}
+.radar-box h3{margin:0 0 4px;font-size:18px}
+.radar-box .sub{color:#9fc2d4;font-size:14px;margin:0 0 14px}
+.radar-svg{width:100%;height:auto;display:block}
+.sweep{transform-origin:200px 200px;animation:sweep 7s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{animation:blip 2.6s ease-in-out infinite}
+@keyframes blip{0%,100%{opacity:.35}50%{opacity:1}}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;text-align:center}
+.hstat b{display:block;font-family:"Cairo";font-size:26px;color:#2fe0bd}
+.hstat span{font-size:13px;color:#b9d4e2}
+
+/* cards & grids */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{color:var(--muted);margin:0}
+.num-badge{width:44px;height:44px;border-radius:13px;background:var(--chip);color:var(--teal-d);
+  display:flex;align-items:center;justify-content:center;font-family:"Cairo";font-weight:900;font-size:20px;margin-bottom:14px}
+@media (prefers-color-scheme:dark){.num-badge{color:#5fd8c2}}
+
+/* console */
+.console{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:920px){.console{grid-template-columns:1fr}}
+label{display:block;font-weight:800;font-size:14.5px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;
+  background:var(--surface2);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);border-color:transparent}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.frow{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;
+  padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:38px}
+.chip:hover{border-color:var(--teal)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.classify{background:var(--surface2);border:1.5px dashed var(--teal);border-radius:14px;padding:16px;margin-top:18px;display:none}
+.classify.show{display:block}
+.classify h4{margin:0 0 8px;font-family:"Cairo";font-size:16px}
+.classify dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+.classify dt{color:var(--muted);font-weight:700}
+.classify dd{margin:0;font-weight:800}
+.toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline:0;
+  display:flex;justify-content:center;z-index:80;pointer-events:none}
+.toast div{background:var(--navy);color:#fff;font-weight:800;padding:13px 24px;border-radius:14px;box-shadow:0 16px 36px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(12px);transition:.3s;max-width:92vw;text-align:center}
+.toast.show div{opacity:1;transform:none}
+
+/* opportunities */
+.opp{margin-bottom:14px}
+.opp-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.opp-head h3{margin:0;font-size:19px}
+.opp-count{font-family:"Cairo";font-weight:900;font-size:24px;color:var(--teal-d)}
+@media (prefers-color-scheme:dark){.opp-count{color:#2fe0bd}}
+.heat{font-size:12.5px;font-weight:900;padding:2px 10px;border-radius:999px}
+.heat.hot{background:#fde3e1;color:#b2322d}
+.heat.warm{background:#fdf0d7;color:#96660a}
+.heat.calm{background:var(--chip);color:var(--teal-d)}
+.bar{height:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--teal),#2fe0bd);transition:width .6s}
+.opp-meta{color:var(--muted);font-size:14.5px;display:flex;gap:16px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.log{max-height:300px;overflow:auto}
+.log-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;align-items:baseline}
+.log-item:last-child{border-bottom:0}
+.log-item b{white-space:nowrap}
+.log-item span{color:var(--muted)}
+.log-item .when{margin-inline-start:auto;font-size:13px;color:var(--muted);white-space:nowrap}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step h3{font-size:18px;margin:0 0 6px}
+.step p{color:var(--muted);margin:0;font-size:15px}
+
+/* pricing */
+.price-card{position:relative}
+.price-card.featured{border:2px solid var(--teal)}
+.price{font-family:"Cairo";font-size:38px;font-weight:900;margin:6px 0 2px}
+.price small{font-size:15px;color:var(--muted);font-weight:700}
+.price-card ul{margin:14px 0 20px;padding:0;list-style:none}
+.price-card li{padding:6px 0;border-bottom:1px dashed var(--line);font-size:15.5px}
+.price-card li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.badge-top{position:absolute;top:-14px;inset-inline-start:20px;background:var(--amber);color:#3a2703;
+  font-weight:900;font-size:13px;padding:3px 14px;border-radius:999px}
+
+/* report */
+.report{background:var(--navy);color:#eaf4f8;border-radius:24px;padding:30px}
+.report h2{color:#fff}
+.report .muted{color:#9fc2d4}
+.report pre{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;
+  padding:18px;white-space:pre-wrap;font-family:"Tajawal";font-size:15.5px;line-height:1.9;margin:18px 0}
+.report-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+@media(max-width:900px){.report-grid{grid-template-columns:1fr}}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.plan{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.plan{grid-template-columns:1fr}}
+.phase2{background:var(--surface2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:24px}
+.phase2 h3{margin-top:0}
+.phase2 ul{margin:0;padding-inline-start:20px;color:var(--muted)}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 20px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer;padding:12px 0;font-size:16.5px;min-height:44px}
+.faq p{color:var(--muted);margin:0 0 16px}
+.join{background:linear-gradient(150deg,var(--navy),#0d3a50);color:#fff;border-radius:26px;padding:38px}
+.join h2{color:#fff;margin-top:0}
+.join p{color:#bcd6e4}
+.join .card{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+.join label{color:#dcebf3}
+.join input,.join select,.join textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.join select option{color:#0c2233}
+footer{background:var(--navy);color:#9fc2d4;padding:34px 0;font-size:14.5px}
+footer b{color:#fff;font-family:"Cairo"}
+.small{font-size:13.5px;color:var(--muted)}
+/* quick navigation: visitor always knows where to go */
+.subnav{position:sticky;top:57px;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.subnav-in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.subnav .lbl{font-weight:900;font-size:13.5px;color:var(--muted);margin-inline-end:4px}
+.subnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);min-height:34px;display:inline-flex;align-items:center}
+.subnav a:hover{border-color:var(--teal)}
+.subnav a.here{background:var(--teal);border-color:var(--teal);color:#fff}
+.rail{display:none}
+@media(min-width:1400px){
+  .rail{display:flex;flex-direction:column;gap:4px;position:fixed;top:50%;transform:translateY(-50%);
+    inset-inline-end:14px;z-index:45;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:10px 8px;box-shadow:var(--shadow)}
+  .rail a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;
+    font-size:12.5px;font-weight:800;padding:7px 10px;border-radius:10px;min-height:36px}
+  .rail a i{width:8px;height:8px;border-radius:50%;background:var(--line);flex:0 0 auto}
+  .rail a:hover{color:var(--ink);background:var(--surface2)}
+  .rail a.here{color:var(--teal-d);background:var(--chip)}
+  .rail a.here i{background:var(--teal)}
+}
+@media (prefers-color-scheme:dark){.rail a.here{color:#5fd8c2}}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>رادار الطلب الضائع</a>
+    <nav class="topnav" aria-label="أقسام المنصة">
+      <a href="#console">سجّل طلبًا ضائعًا</a>
+      <a href="#radar">رادار الفرص</a>
+      <a href="#how">إزاي بيشتغل؟</a>
+      <a href="#report">تقرير الموردين</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#join">انضم للتجربة</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="قائمة الجوال">
+    <a href="#console">سجّل طلبًا ضائعًا</a>
+    <a href="#radar">رادار الفرص</a>
+    <a href="#how">إزاي بيشتغل؟</a>
+    <a href="#report">تقرير الموردين</a>
+    <a href="#pricing">الأسعار</a>
+    <a href="#plan">خطة البداية</a>
+    <a href="#join">انضم للتجربة</a>
+  </nav>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">المخزون الخفي — شبكة المخازن المشتركة للمحلات</span>
+      <h1>الناس بتطلب إيه…<br>و<em>مش لاقياه؟</em></h1>
+      <p class="lead">كل يوم زبون يدخل محلك يسأل عن منتج مش موجود ويمشي. البيع ضاع، والمعلومة ضاعت معاه.
+      رادار الطلب الضائع يحوّل كل طلب لم يتحقق إلى إشارة تجارية: نعرف إيه المطلوب، فين، وبكام — ونربط الطلب بالمحل أو المورد اللي يقدر يوفره.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#console">سجّل أول طلب ضائع</a>
+        <a class="btn btn-ghost" href="#radar">شوف رادار الفرص</a>
+      </div>
+      <p class="hero-note">نبدأ بقطاع واحد ومنطقة واحدة و20 محلًا. الأرقام المعروضة في الصفحة توضيحية للتجربة، وليست بيانات سوق فعلية.</p>
+    </div>
+    <div class="radar-box">
+      <h3>رادار المنطقة — نظرة حية على التجربة</h3>
+      <p class="sub">كل نقطة = منتج الناس بتسأل عنه ومش لاقياه في محلات المنطقة.</p>
+      <svg class="radar-svg" viewBox="0 0 400 400" role="img" aria-label="رسم رادار يوضح إشارات الطلب في المنطقة">
+        <circle cx="200" cy="200" r="188" fill="#0a2a3f" stroke="#1d5a74" stroke-width="2"/>
+        <circle cx="200" cy="200" r="140" fill="none" stroke="#17506a" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="92" fill="none" stroke="#17506a" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="44" fill="none" stroke="#17506a" stroke-width="1.5"/>
+        <line x1="200" y1="12" x2="200" y2="388" stroke="#14435c"/>
+        <line x1="12" y1="200" x2="388" y2="200" stroke="#14435c"/>
+        <g class="sweep">
+          <path d="M200,200 L200,14 A186,186 0 0 1 331,69 Z" fill="rgba(47,224,189,.18)"/>
+          <line x1="200" y1="200" x2="200" y2="14" stroke="#2fe0bd" stroke-width="2.5"/>
+        </g>
+        <circle class="blip" cx="268" cy="118" r="9" fill="#f2a81d"/>
+        <circle class="blip" cx="128" cy="262" r="7" fill="#2fe0bd" style="animation-delay:.7s"/>
+        <circle class="blip" cx="300" cy="282" r="6" fill="#e0524d" style="animation-delay:1.3s"/>
+        <circle class="blip" cx="110" cy="130" r="5" fill="#2fe0bd" style="animation-delay:1.9s"/>
+        <circle cx="200" cy="200" r="6" fill="#fff"/>
+      </svg>
+      <div class="hero-stats">
+        <div class="hstat"><b id="statTotal">47</b><span>طلب ضائع مسجل</span></div>
+        <div class="hstat"><b id="statProducts">3</b><span>منتجات على الرادار</span></div>
+        <div class="hstat"><b id="statAreas">2</b><span>منطقة في التجربة</span></div>
+      </div>
+      <p class="sub" style="margin:12px 0 0">أرقام المثال توضيحية — جرّب تسجيل طلب وشوف الرادار بيتحرك.</p>
+    </div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="تنقل سريع بين الأقسام">
+  <div class="subnav-in">
+    <span class="lbl">روح على طول لـ:</span>
+    <a href="#problem" data-sec="problem">المشكلة</a>
+    <a href="#console" data-sec="console">سجّل طلبًا</a>
+    <a href="#radar" data-sec="radar">رادار الفرص</a>
+    <a href="#how" data-sec="how">إزاي بيشتغل؟</a>
+    <a href="#report" data-sec="report">تقرير الموردين</a>
+    <a href="#pricing" data-sec="pricing">الأسعار</a>
+    <a href="#plan" data-sec="plan">خطة البداية</a>
+    <a href="#join" data-sec="join">انضم للتجربة</a>
+  </div>
+</nav>
+<nav class="rail" aria-label="قائمة جانبية">
+  <a href="#top" data-sec="top"><i></i>البداية</a>
+  <a href="#console" data-sec="console"><i></i>سجّل طلبًا</a>
+  <a href="#radar" data-sec="radar"><i></i>الفرص</a>
+  <a href="#report" data-sec="report"><i></i>التقرير</a>
+  <a href="#pricing" data-sec="pricing"><i></i>الأسعار</a>
+  <a href="#join" data-sec="join"><i></i>انضم</a>
+</nav>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">المشكلة</span>
+      <h2>البيع بيضيع… والبضاعة راكدة في نفس الشارع</h2>
+      <p>محل عنده زبون عايز منتج خلص من عنده، ومحل تاني في نفس المنطقة عنده نفس المنتج ومش عارف إن فيه زبون بيدور عليه. إحنا بنبدأ من الطلب، مش من المخزون.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="num-badge">7</div><h3>محل موبايلات</h3><p>7 زبائن سألوا عن موديل معين ومش موجود. كل واحد فيهم مشي، والمحل ما عرفش إن الطلب ده يستاهل يجيب منه كمية.</p></div>
+      <div class="card"><div class="num-badge">12</div><h3>محل أدوات كهربائية</h3><p>12 زبونًا طلبوا قطعة غير متوفرة في أسبوع واحد. إشارة طلب حقيقية ضاعت لأن محدش سجلها.</p></div>
+      <div class="card"><div class="num-badge">؟</div><h3>تاجر الجملة</h3><p>عنده مخزون وفلوس مجمدة، لكنه مش عارف فين الطلب الحقيقي. بيشتري بالتخمين، وبيبيع بالتخمين.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSOLE -->
+<section id="console" style="background:var(--surface2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">جرّب بنفسك</span>
+      <h2>سجّل طلبًا ضائعًا في 20 ثانية</h2>
+      <p>اكتب اللي الزبون طلبه ومش موجود عندك. المنصة تصنّفه فورًا: نوع المنتج، الموديل، السعر المتوقع، المنطقة، وعدد مرات الطلب — وتضيفه لرادار الفرص تحت.</p>
+    </div>
+    <div class="console">
+      <form class="card" id="reqForm">
+        <label for="fProduct">الزبون طلب إيه؟</label>
+        <input id="fProduct" type="text" placeholder="مثال: شاحن سريع 25 وات سامسونج" required maxlength="80">
+        <div class="chips" id="quickChips" aria-label="أمثلة سريعة"></div>
+        <div class="frow">
+          <div>
+            <label for="fArea">المنطقة</label>
+            <select id="fArea">
+              <option>شبرا</option><option>مدينة نصر</option><option>الجيزة</option>
+              <option>حلوان</option><option>المنصورة</option><option>الإسكندرية</option><option>منطقة أخرى</option>
+            </select>
+          </div>
+          <div>
+            <label for="fShop">نوع محلك</label>
+            <select id="fShop">
+              <option>محل موبايلات وإكسسوارات</option><option>أدوات كهربائية</option>
+              <option>ملابس</option><option>صيدلية / مستلزمات</option><option>قطع غيار</option><option>نشاط آخر</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div>
+            <label for="fPrice">السعر المتوقع (جنيه)</label>
+            <input id="fPrice" type="number" min="0" max="1000000" placeholder="مثال: 350">
+          </div>
+          <div>
+            <label for="fTimes">اتطلب كام مرة؟</label>
+            <input id="fTimes" type="number" min="1" max="500" value="1">
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-main" type="submit">سجّل على الرادار</button>
+          <button class="btn btn-amber" type="button" id="waBtn">ابعتها واتساب بدل كده</button>
+        </div>
+        <div class="classify" id="classifyBox" aria-live="polite">
+          <h4>تصنيف المنصة للطلب</h4>
+          <dl id="classifyDl"></dl>
+        </div>
+        <p class="small" style="margin-top:14px">التسجيل هنا تجريبي داخل جلستك الحالية لتوضيح الفكرة. التشغيل الحقيقي بحسابات محلات وحفظ دائم وتنبيهات واتساب مرحلة تانية بعد إثبات الطلب.</p>
+      </form>
+
+      <div class="card">
+        <h3>آخر الطلبات المسجلة</h3>
+        <p style="margin-bottom:10px">كل طلب يدخل هنا يتحول لإشارة في رادار الفرص بالأسفل.</p>
+        <div class="log" id="logList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RADAR / OPPORTUNITIES -->
+<section id="radar">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">رادار الفرص</span>
+      <h2>إيه المطلوب في منطقتك ومش متوفر؟</h2>
+      <p>المنصة تجمع الطلبات الضائعة من محلات المنطقة، ولما منتج يتطلب بكثرة تظهر فرصة تجارية واضحة للتجار والموردين. دي بيانات المثال التوضيحي — سجّل طلبات فوق وشوف الترتيب بيتغير.</p>
+    </div>
+    <div class="filters" id="areaFilters" role="group" aria-label="تصفية حسب المنطقة"></div>
+    <div id="oppList"></div>
+    <p class="small">درجة الحرارة: «طلب مشتعل» يعني إشارة قوية تستحق أن المورد يتحرك. التقارير اللي تصل للموردين مجمعة ومجهولة الهوية — لا يظهر اسم محل ولا زبون.</p>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how" style="background:var(--surface2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">إزاي بيشتغل؟</span>
+      <h2>من طلب ضائع… إلى صفقة</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num-badge">1</div><h3>التاجر يسجل</h3><p>من الموقع أو واتساب: «عميل طلب شاحن معين ومش موجود». 20 ثانية بس.</p></div>
+      <div class="step"><div class="num-badge">2</div><h3>التصنيف الذكي</h3><p>نوع المنتج، الموديل، السعر المتوقع، المنطقة، وعدد مرات الطلب.</p></div>
+      <div class="step"><div class="num-badge">3</div><h3>التجميع</h3><p>المنصة تكتشف أن منتجًا معينًا مطلوب في منطقة معينة بكثرة.</p></div>
+      <div class="step"><div class="num-badge">4</div><h3>فرصة تجارية</h3><p>تنبيه للتجار والموردين: فيه طلب متكرر على المنتج ده في المنطقة دي.</p></div>
+      <div class="step"><div class="num-badge">5</div><h3>صفقة</h3><p>نربط صاحب الطلب بالمحل أو المورد اللي يقدر يوفره، والبيع ما يضيعش.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report">
+  <div class="wrap">
+    <div class="report">
+      <div class="report-grid">
+        <div>
+          <span class="tag">تقرير الموردين</span>
+          <h2 style="margin:0 0 8px;font-size:clamp(26px,4vw,36px)">المورد ما يشتريش بالتخمين بعد النهارده</h2>
+          <p class="muted">ده شكل التقرير المجمع مجهول الهوية اللي يوصل للمورد: إشارات طلب مسجلة من محلات حقيقية في منطقة محددة، فيقدر يقرر يشتري إيه ويورّد فين. التقرير تحت بيتولد من بيانات التجربة الحالية في الصفحة.</p>
+          <pre id="reportText"></pre>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-main" id="copyReport" type="button">انسخ التقرير</button>
+            <button class="btn btn-ghost" id="dlReport" type="button">نزّله ملف نصي</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="color:#fff;margin-top:0">ليه التقرير ده له قيمة؟</h3>
+          <p class="muted">لأنه مبني على طلب حصل فعلًا ودخل محل وخرج من غير ما يشتري — مش استطلاع رأي ولا توقعات. كلما زادت المحلات المسجلة في المنطقة، بقت الإشارة أقوى والقرار أأمن.</p>
+          <h3 style="color:#fff">وتنبيه فوري عند الاشتعال</h3>
+          <p class="muted">لما طلب منتج يعدي حد معين في منطقة، المورد المشترك يوصله تنبيه قبل ما المنافس يعرف. دي خدمة الاشتراك الأعلى للموردين.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">أين الفلوس؟</span>
+      <h2>نموذج ربح واضح من أول يوم</h2>
+      <p>أسعار تجريبية للاختبار مع أول 20 محلًا، تتعدل حسب ما السوق يقول. لا دفع قبل ما الخدمة تثبت قيمتها ببيانات حقيقية.</p>
+    </div>
+    <div class="grid3">
+      <div class="card price-card">
+        <h3>اشتراك المحل</h3>
+        <div class="price">299 <small>جنيه / شهر (تجريبي)</small></div>
+        <ul>
+          <li>تسجيل الطلبات الضائعة بلا حدود</li>
+          <li>رادار فرص منطقتك أسبوعيًا</li>
+          <li>تنبيه لما منتج عندك يبقى مطلوب</li>
+          <li>ربط بطلبات زبائن بيدوروا على بضاعتك</li>
+        </ul>
+        <a class="btn btn-main" href="#join" style="width:100%;justify-content:center">اطلب الانضمام</a>
+      </div>
+      <div class="card price-card featured">
+        <span class="badge-top">الأقوى للموردين</span>
+        <h3>اشتراك المورد</h3>
+        <div class="price">999 <small>جنيه / شهر (تجريبي)</small></div>
+        <ul>
+          <li>اتجاهات الطلب حسب المنطقة والمنتج</li>
+          <li>تنبيه فوري لما الطلب يشتعل</li>
+          <li>تقارير مجمعة مجهولة الهوية</li>
+          <li>أولوية الربط بالصفقات</li>
+        </ul>
+        <a class="btn btn-main" href="#join" style="width:100%;justify-content:center">اطلب تقرير منطقتك</a>
+      </div>
+      <div class="card price-card">
+        <h3>عمولة وتقارير</h3>
+        <div class="price">حسب الصفقة</div>
+        <ul>
+          <li>عمولة عند إتمام صفقة عبر المنصة</li>
+          <li>تقرير طلب مخصص للتجار والمصنعين</li>
+          <li>دراسة منطقة قبل فتح فرع أو توريد</li>
+          <li>بدون اشتراك للمشتري النهائي</li>
+        </ul>
+        <a class="btn btn-main" href="#join" style="width:100%;justify-content:center">كلمنا عن منطقتك</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan" style="background:var(--surface2);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag">كيف نبدأ من الصفر؟</span>
+      <h2>قطاع واحد، منطقة واحدة، 20 محلًا</h2>
+      <p>لا تطبيق ضخم، لا مستودعات، لا شراء بضاعة. نثبت إن التجار والموردين مستعدين يدفعوا مقابل معرفة الطلب اللي المنافسون مش شايفينه.</p>
+    </div>
+    <div class="plan">
+      <div class="step"><div class="num-badge">1</div><h3>قطاع واحد</h3><p>محلات الموبايلات والإكسسوارات أولًا — طلب سريع وموديلات بتتغير.</p></div>
+      <div class="step"><div class="num-badge">2</div><h3>20 محلًا</h3><p>في منطقة واحدة، بوسيلة تسجيل بسيطة من الموقع أو واتساب.</p></div>
+      <div class="step"><div class="num-badge">3</div><h3>شهر بيانات</h3><p>نجمع الطلبات الضائعة شهرًا كاملًا ونطلع أول تقرير حقيقي للموردين.</p></div>
+      <div class="step"><div class="num-badge">4</div><h3>أول صفقة وقياس</h3><p>نربط طلبًا بمورد، ونقيس: هل الخدمة تستحق الاشتراك؟</p></div>
+    </div>
+    <div class="phase2" style="margin-top:20px">
+      <h3>المرحلة التانية — محفوظة ومجدولة، مش شغالة دلوقتي</h3>
+      <ul>
+        <li>حسابات محلات وموردين وحفظ دائم للطلبات عبر المناطق.</li>
+        <li>تسجيل وتنبيهات تلقائية عبر واتساب API عند اشتعال الطلب.</li>
+        <li>ربط مباشر بين صاحب الطلب والمورد وإتمام الصفقة داخل المنصة.</li>
+        <li>دفع اشتراكات وعمولات إلكترونيًا، وتقارير مصنعين موسعة.</li>
+        <li>التوسع لقطاعات تانية: كهرباء، ملابس، قطع غيار — بعد إثبات القطاع الأول.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">أسئلة التجار</span><h2>قبل ما تسأل</h2></div>
+    <details><summary>أنا محل صغير، هستفيد إيه؟</summary><p>هتعرف إيه اللي الناس بتسأل عنه في منطقتك قبل ما تشتري بضاعة، وهيوصلك تنبيه لما منتج عندك يبقى مطلوب عند محلات تانية. بدل ما تخزن بالتخمين، تخزن بإشارة طلب.</p></details>
+    <details><summary>هل بيانات محلي هتظهر للمنافسين؟</summary><p>لا. التقارير مجمعة ومجهولة الهوية: المورد يشوف «منتج مطلوب 18 مرة في المنطقة» من غير اسم محل ولا زبون. بياناتك التفصيلية لك أنت بس.</p></details>
+    <details><summary>ليه أسجل طلب ضاع مني أصلًا؟</summary><p>لأن كل طلب بتسجله بيقوي إشارة منطقتك، وبيخلي المورد يجيب المنتج للمنطقة بدل ما يروح لمنطقة تانية. ولو المنتج اتوفر عند جارك، الصفقة ممكن ترجع لك.</p></details>
+    <details><summary>هل الأرقام اللي في الصفحة حقيقية؟</summary><p>لا، دي أرقام مثال توضيحية لشرح الفكرة وتجربة التسجيل. البيانات الحقيقية تبدأ لما أول 20 محلًا يسجلوا طلباتهم الفعلية لمدة شهر.</p></details>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="join">
+      <div class="console">
+        <div>
+          <h2>كن من أول 20 محلًا في منطقتك</h2>
+          <p>املأ البيانات وهنجهز لك رسالة واتساب جاهزة للإرسال. التجربة الأولى لقطاع الموبايلات والإكسسوارات، والدفع يبدأ بعد ما تشوف قيمة حقيقية في بيانات منطقتك.</p>
+          <p>الموردون: اطلبوا تقرير طلب منطقتكم لما تكتمل بيانات أول شهر.</p>
+        </div>
+        <form class="card" id="joinForm">
+          <label for="jName">اسم المحل / الشركة</label>
+          <input id="jName" type="text" placeholder="مثال: سنتر النور للموبايلات" required maxlength="60">
+          <div class="frow">
+            <div>
+              <label for="jType">أنت مين؟</label>
+              <select id="jType"><option>محل</option><option>مورد / تاجر جملة</option><option>مصنع / موزع</option></select>
+            </div>
+            <div>
+              <label for="jArea">المنطقة</label>
+              <select id="jArea"><option>شبرا</option><option>مدينة نصر</option><option>الجيزة</option><option>حلوان</option><option>المنصورة</option><option>الإسكندرية</option><option>منطقة أخرى</option></select>
+            </div>
+          </div>
+          <label for="jSector">القطاع</label>
+          <select id="jSector"><option>موبايلات وإكسسوارات</option><option>أدوات كهربائية</option><option>ملابس</option><option>قطع غيار</option><option>قطاع آخر</option></select>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-amber" type="submit">جهّز رسالة واتساب</button>
+            <button class="btn btn-ghost" type="button" id="copyJoin">انسخ الرسالة</button>
+          </div>
+          <p class="small" style="color:#9fc2d4;margin-top:12px" id="joinHint">الرسالة تتجهز هنا، والإرسال يتم من واتساب بتاعك أنت.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>رادار الطلب الضائع</b> — من «المخزون الخفي»: شبكة المخازن المشتركة للمحلات.
+    المنتج الحقيقي هو معرفة ما يريد السوق شراءه قبل أن يوفره التجار.
+    <div style="margin-top:8px">أرقام الصفحة توضيحية للتجربة وليست بيانات سوق فعلية. من منظومة مستر محمد.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><div id="toastText"></div></div>
+
+<script>
+(function(){
+"use strict";
+var WA = "201284868100";
+
+/* ---------- state: illustrative example data ---------- */
+var requests = [
+  {product:"موديل هاتف معين (مثال)", category:"هواتف", model:"موديل محدد", price:8500, area:"شبرا", times:18, shop:"محل موبايلات وإكسسوارات", when:"مثال توضيحي"},
+  {product:"شاحن سريع", category:"إكسسوارات شحن", model:"شحن سريع", price:350, area:"شبرا", times:16, shop:"محل موبايلات وإكسسوارات", when:"مثال توضيحي"},
+  {product:"سماعة لاسلكية", category:"صوتيات", model:"لاسلكية", price:650, area:"مدينة نصر", times:13, shop:"محل موبايلات وإكسسوارات", when:"مثال توضيحي"}
+];
+var areaFilter = "الكل";
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer;
+function toast(msg){
+  $("toastText").textContent = msg;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){$("toast").classList.remove("show");}, 3200);
+}
+
+/* ---------- ticker ---------- */
+var tickerItems = ["الناس بتطلب إيه ومش لاقياه؟","كل طلب ضائع = معلومة تجارية","قطاع واحد • منطقة واحدة • 20 محلًا",
+  "تقارير مجمعة مجهولة الهوية للموردين","تنبيه فوري لما الطلب يشتعل","لا دفع قبل إثبات القيمة ببيانات حقيقية"];
+var tickerHTML = tickerItems.map(function(t){return "<span>"+esc(t)+"</span>";}).join("");
+$("tickerTrack").innerHTML = tickerHTML + tickerHTML;
+
+/* ---------- menu ---------- */
+var burger = $("burger"), drawer = $("drawer");
+burger.addEventListener("click", function(){
+  var open = drawer.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open ? "true" : "false");
+});
+drawer.addEventListener("click", function(e){ if(e.target.tagName==="A"){ drawer.classList.remove("open"); burger.setAttribute("aria-expanded","false"); }});
+
+/* ---------- classification (rule-based demo) ---------- */
+var RULES = [
+  {keys:["شاحن","كابل","وصلة","باور","power","charger"], cat:"إكسسوارات شحن"},
+  {keys:["سماعة","ايربودز","airpods","headphone","سبيكر"], cat:"صوتيات"},
+  {keys:["جراب","كفر","اسكرينة","شاشة حماية","case"], cat:"حماية وإكسسوارات"},
+  {keys:["هاتف","موبايل","ايفون","iphone","سامسونج","samsung","شاومي","xiaomi","ريدمي","اوبو","oppo","فيفو","vivo","ريلمي","realme"], cat:"هواتف"},
+  {keys:["بطارية","شاشة","قطعة غيار","سوفت"], cat:"قطع غيار وصيانة"},
+  {keys:["ساعة","سمارت واتش","watch"], cat:"أجهزة قابلة للارتداء"},
+  {keys:["لمبة","كشاف","سلك","مفتاح كهربا","قاطع"], cat:"أدوات كهربائية"},
+  {keys:["مقاس","قميص","بنطلون","حذاء","كوتشي"], cat:"ملابس وأحذية"}
+];
+var BRANDS = ["سامسونج","samsung","ايفون","iphone","شاومي","xiaomi","ريدمي","اوبو","oppo","فيفو","vivo","ريلمي","realme","هواوي","huawei","انكر","anker"];
+function classify(text){
+  var t = text.toLowerCase(), cat = "منتج عام", i, j;
+  for(i=0;i<RULES.length;i++){ for(j=0;j<RULES[i].keys.length;j++){ if(t.indexOf(RULES[i].keys[j])>-1){ cat=RULES[i].cat; break; } } if(cat!=="منتج عام") break; }
+  var brand = "";
+  for(i=0;i<BRANDS.length;i++){ if(t.indexOf(BRANDS[i])>-1){ brand=BRANDS[i]; break; } }
+  var modelMatch = text.match(/[A-Za-z]*\d+[A-Za-z0-9]*/);
+  var model = brand ? brand + (modelMatch ? " " + modelMatch[0] : "") : (modelMatch ? modelMatch[0] : "غير محدد — يُستكمل من المحل");
+  return {category:cat, model:model};
+}
+
+/* ---------- aggregation ---------- */
+function aggregate(){
+  var map = {}, order = [];
+  requests.forEach(function(r){
+    if(areaFilter!=="الكل" && r.area!==areaFilter) return;
+    var key = r.product.trim().toLowerCase()+"|"+r.area;
+    if(!map[key]){ map[key]={product:r.product, category:r.category, area:r.area, times:0, priceSum:0, priceN:0, shops:{}}; order.push(key); }
+    var a = map[key];
+    a.times += r.times;
+    if(r.price>0){ a.priceSum += r.price*r.times; a.priceN += r.times; }
+    a.shops[r.shop]=true;
+  });
+  return order.map(function(k){return map[k];}).sort(function(a,b){return b.times-a.times;});
+}
+function heat(times){
+  if(times>=15) return {cls:"hot", label:"طلب مشتعل"};
+  if(times>=8)  return {cls:"warm", label:"طلب بيزيد"};
+  return {cls:"calm", label:"إشارة أولية"};
+}
+
+function render(){
+  var total = requests.reduce(function(s,r){return s+r.times;},0);
+  var products = {}, areas = {};
+  requests.forEach(function(r){ products[r.product.toLowerCase()] = 1; areas[r.area]=1; });
+  $("statTotal").textContent = total;
+  $("statProducts").textContent = Object.keys(products).length;
+  $("statAreas").textContent = Object.keys(areas).length;
+
+  /* log */
+  $("logList").innerHTML = requests.slice().reverse().map(function(r){
+    return '<div class="log-item"><b>'+esc(r.product)+'</b><span>'+esc(r.area)+' • اتطلب '+r.times+' مرة'+
+      (r.price>0 ? ' • ~'+r.price.toLocaleString("en-US")+' ج' : '')+'</span><span class="when">'+esc(r.when)+'</span></div>';
+  }).join("");
+
+  /* area filters */
+  var areaList = ["الكل"].concat(Object.keys(areas));
+  if(areaList.indexOf(areaFilter)===-1) areaFilter="الكل";
+  $("areaFilters").innerHTML = areaList.map(function(a){
+    return '<button type="button" class="chip'+(a===areaFilter?" on":"")+'" data-area="'+esc(a)+'">'+esc(a)+'</button>';
+  }).join("");
+
+  /* opportunities */
+  var aggs = aggregate();
+  var max = aggs.length ? aggs[0].times : 1;
+  $("oppList").innerHTML = aggs.length ? aggs.map(function(a){
+    var h = heat(a.times);
+    var avg = a.priceN ? Math.round(a.priceSum/a.priceN) : 0;
+    var value = avg * a.times;
+    return '<div class="card opp"><div class="opp-head"><span class="opp-count">'+a.times+'</span>'+
+      '<h3>'+esc(a.product)+'</h3><span class="heat '+h.cls+'">'+h.label+'</span></div>'+
+      '<div class="bar"><i style="width:'+Math.max(6,Math.round(a.times/max*100))+'%"></i></div>'+
+      '<div class="opp-meta"><span>التصنيف: '+esc(a.category)+'</span><span>المنطقة: '+esc(a.area)+'</span>'+
+      (avg?'<span>متوسط السعر المتوقع: '+avg.toLocaleString("en-US")+' ج</span><span>قيمة طلب ضائعة تقريبية: '+value.toLocaleString("en-US")+' ج</span>':'')+
+      '</div></div>';
+  }).join("") : '<div class="card"><p>لا توجد طلبات في هذه المنطقة بعد — سجّل أول طلب من الأعلى.</p></div>';
+
+  renderReport(aggs);
+}
+
+function reportText(aggs){
+  var total = aggs.reduce(function(s,a){return s+a.times;},0);
+  var lines = ["تقرير طلب تجاري — رادار الطلب الضائع",
+    "النطاق: " + (areaFilter==="الكل" ? "كل مناطق التجربة" : areaFilter) + " | إجمالي الطلبات المسجلة: " + total,
+    "(بيانات مثال توضيحية في هذه الصفحة، وليست بيانات سوق فعلية)", ""];
+  aggs.forEach(function(a,i){
+    var avg = a.priceN ? Math.round(a.priceSum/a.priceN) : 0;
+    lines.push((i+1)+". "+a.product+" — "+a.times+" طلبًا في "+a.area+
+      (avg ? " — متوسط سعر متوقع "+avg.toLocaleString("en-US")+" ج" : "")+" — "+heat(a.times).label);
+  });
+  lines.push("", "التقرير مجمع ومجهول الهوية: لا أسماء محلات ولا زبائن.",
+    "الخطوة التالية: مورد يوفر المنتج الأعلى طلبًا، ونقيس إتمام أول صفقة.");
+  return lines.join("\n");
+}
+function renderReport(aggs){ $("reportText").textContent = reportText(aggs); }
+
+/* ---------- quick examples ---------- */
+var QUICK = ["شاحن سريع 25 وات سامسونج","سماعة لاسلكية","جراب ايفون 13","اسكرينة شاومي ريدمي","باور بانك 20000","ساعة سمارت"];
+$("quickChips").innerHTML = QUICK.map(function(q){return '<button type="button" class="chip" data-q="'+esc(q)+'">'+esc(q)+'</button>';}).join("");
+$("quickChips").addEventListener("click", function(e){
+  var q = e.target.getAttribute && e.target.getAttribute("data-q");
+  if(q){ $("fProduct").value = q; $("fProduct").focus(); }
+});
+$("areaFilters").addEventListener("click", function(e){
+  var a = e.target.getAttribute && e.target.getAttribute("data-area");
+  if(a){ areaFilter = a; render(); }
+});
+
+/* ---------- submit request ---------- */
+$("reqForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var product = $("fProduct").value.trim();
+  if(!product){ toast("اكتب المنتج اللي الزبون طلبه الأول"); return; }
+  var price = parseInt($("fPrice").value,10) || 0;
+  var times = Math.max(1, Math.min(500, parseInt($("fTimes").value,10) || 1));
+  var c = classify(product);
+  var r = {product:product, category:c.category, model:c.model, price:price,
+           area:$("fArea").value, times:times, shop:$("fShop").value, when:"الآن"};
+  requests.push(r);
+  $("classifyDl").innerHTML =
+    "<dt>نوع المنتج</dt><dd>"+esc(c.category)+"</dd>"+
+    "<dt>الموديل</dt><dd>"+esc(c.model)+"</dd>"+
+    "<dt>السعر المتوقع</dt><dd>"+(price? price.toLocaleString("en-US")+" جنيه" : "غير مدخل")+"</dd>"+
+    "<dt>المنطقة</dt><dd>"+esc(r.area)+"</dd>"+
+    "<dt>عدد مرات الطلب</dt><dd>"+times+"</dd>";
+  $("classifyBox").classList.add("show");
+  render();
+  toast("اتسجل على الرادار: "+product+" ("+times+" مرة في "+r.area+")");
+  $("fProduct").value=""; $("fPrice").value=""; $("fTimes").value="1";
+});
+
+/* ---------- whatsapp + copy helpers ---------- */
+function openWA(text){ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text), "_blank"); }
+function copyText(text, okMsg){
+  function done(){ toast(okMsg); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(err){ toast("النسخ ما اشتغلش — حدد النص وانسخه يدويًا"); }
+    document.body.removeChild(ta);
+  }
+}
+$("waBtn").addEventListener("click", function(){
+  var product = $("fProduct").value.trim();
+  if(!product){ toast("اكتب المنتج الأول وبعدين ابعته واتساب"); $("fProduct").focus(); return; }
+  var price = $("fPrice").value.trim(), times = $("fTimes").value.trim() || "1";
+  openWA("طلب ضائع — رادار الطلب الضائع\nالمنتج: "+product+"\nالمنطقة: "+$("fArea").value+
+    "\nنوع المحل: "+$("fShop").value+"\nعدد مرات الطلب: "+times+(price? "\nالسعر المتوقع: "+price+" جنيه":""));
+});
+$("copyReport").addEventListener("click", function(){ copyText($("reportText").textContent, "اتنسخ تقرير الموردين"); });
+$("dlReport").addEventListener("click", function(){
+  var blob = new Blob([$("reportText").textContent], {type:"text/plain;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "radar-demand-report.txt";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("نزل ملف التقرير");
+});
+
+/* ---------- join ---------- */
+function joinMsg(){
+  var name = $("jName").value.trim();
+  if(!name) return null;
+  return "طلب انضمام — رادار الطلب الضائع\nالاسم: "+name+"\nالنوع: "+$("jType").value+
+    "\nالمنطقة: "+$("jArea").value+"\nالقطاع: "+$("jSector").value+
+    "\nعايز أكون من أول 20 في منطقتي وأعرف خطوات التجربة.";
+}
+$("joinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var m = joinMsg();
+  if(!m){ toast("اكتب اسم المحل أو الشركة الأول"); return; }
+  openWA(m);
+  toast("اتفتح واتساب بالرسالة جاهزة — راجعها وابعتها");
+});
+$("copyJoin").addEventListener("click", function(){
+  var m = joinMsg();
+  if(!m){ toast("اكتب اسم المحل أو الشركة الأول"); return; }
+  copyText(m, "اتنسخت رسالة الانضمام");
+});
+
+
+/* highlight current section in both menus */
+if("IntersectionObserver" in window){
+  var navLinks = document.querySelectorAll("[data-sec]");
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        navLinks.forEach(function(a){ a.classList.toggle("here", a.getAttribute("data-sec")===en.target.id); });
+      }
+    });
+  }, {rootMargin:"-35% 0px -55% 0px"});
+  ["problem","console","radar","how","report","pricing","plan","faq","join"].forEach(function(id){
+    var el=document.getElementById(id); if(el) obs.observe(el);
+  });
+}
+render();
+})();
+</script>
+</body>
+</html>
